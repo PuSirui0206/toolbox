@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>超有用工具箱</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --light-bg: #f8f9fa;
+            --dark-bg: #212529;
+            --light-text: #f8f9fa;
+            --dark-text: #212529;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --light-bg: #212529;
+            --dark-bg: #f8f9fa;
+            --light-text: #212529;
+            --dark-text: #f8f9fa;
+            --card-bg: #2d3439;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            padding-bottom: 2rem;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .theme-switch {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-switch:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+            gap: 0.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            color: var(--dark-text);
+        }
+
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tool-header {
+            background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .tool-content {
+            padding: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: var(--card-bg);
+            color: var(--dark-text);
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+
+        button:hover {
+            background: var(--secondary-color);
+        }
+
+        .result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 6px;
+            min-height: 50px;
+            word-break: break-all;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--dark-text);
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .theme-switch {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>超有用工具箱</h1>
+        <p>一站式解决您的日常工具需求</p>
+        <button class="theme-switch" id="themeSwitch">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" data-category="all">全部工具</button>
+            <button class="tab" data-category="text">文本处理</button>
+            <button class="tab" data-category="converter">转换工具</button>
+            <button class="tab" data-category="encoder">编码解码</button>
+            <button class="tab" data-category="calculator">计算工具</button>
+        </div>
+
+        <div class="tools-grid">
+            <!-- 文本工具 -->
+            <div class="tool-card" data-category="text">
+                <div class="tool-header">
+                    <i class="fas fa-font"></i>
+                    <h3>文本统计</h3>
+                </div>
+                <div class="tool-content">
+                    <div class="input-group">
+                        <label for="textInput">输入文本</label>
+                        <textarea id="textInput" rows="5" placeholder="请输入文本..."></textarea>
+                    </div>
+                    <button id="countText">统计</button>
+                    <div class="result" id="textStatsResult">
+                        结果将显示在这里
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card" data-category="text">
+                <div class="tool-header">
+                    <i class="fas fa-search"></i>
+                    <h3>文本替换</h3>
+                </div>
+                <div class="tool-content">
+                    <div class="input-group">
+                        <label for="replaceText">输入文本</label>
+                        <textarea id="replaceText" rows="3" placeholder="请输入文本..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="searchFor">查找内容</label>
+                        <input type="text" id="searchFor" placeholder="要查找的文本">
+                    </div>
+                    <div class="input-group">
+                        <label for="replaceWith">替换为</label>
+                        <input type="text" id="replaceWith" placeholder="替换文本">
+                    </div>
+                    <button id="replaceBtn">替换</button>
+                    <div class="result" id="replaceResult">
+                        结果将显示在这里
+                    </div>
+                </div>
+            </div>
+
+            <!-- 转换工具 -->
+            <div class="tool-card" data-category="converter">
+                <div class="tool-header">
+                    <i class="fas fa-ruler"></i>
+                    <h3>单位转换</h3>
+                </div>
+                <div class="tool-content">
+                    <div class="input-group">
+                        <label for="converterValue">数值</label>
+                        <input type="number" id="converterValue" placeholder="输入数值">
+                    </div>
+                    <div class="input-group">
+                        <label for="fromUnit">从</label>
+                        <select id="fromUnit">
+                            <option value="cm">厘米</option>
+                            <option value="m">米</option>
+                            <option value="km">千米</option>
+                            <option value="inch">英寸</option>
+                            <option value="ft">英尺</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="toUnit">转换为</label>
+                        <select id="toUnit">
+                            <option value="cm">厘米</option>
+                            <option value="m">米</option>
+                            <option value="km">千米</option>
+                            <option value="inch">英寸</option>
+                            <option value="ft">英尺</option>
+                        </select>
+                    </div>
+                    <button id="convertBtn">转换</button>
+                    <div class="result" id="conversionResult">
+                        结果将显示在这里
+                    </div>
+                </div>
+            </div>
+
+            <!-- 编码解码 -->
+            <div class="tool-card" data-category="encoder">
+                <div class="tool-header">
+                    <i class="fas fa-lock"></i>
+                    <h3>Base64 编码</h3>
+                </div>
+                <div class="tool-content">
+                    <div class="input-group">
+                        <label for="base64EncodeInput">输入文本</label>
+                        <textarea id="base64EncodeInput" rows="3" placeholder="请输入要编码的文本..."></textarea>
+                    </div>
+                    <button id="base64EncodeBtn">编码</button>
+                    <div class="result" id="base64EncodeResult">
+                        结果将显示在这里
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card" data-category="encoder">
+                <div class="tool-header">
+                    <i class="fas fa-unlock"></i>
+                    <h3>Base64 解码</h3>
+                </div>
+                <div class="tool-content">
+                    <div class="input-group">
+                        <label for="base64DecodeInput">输入Base64字符串</label>
+                        <textarea id="base64DecodeInput" rows="3" placeholder="请输入要解码的Base64字符串..."></textarea>
+                    </div>
+                    <button id="base64DecodeBtn">解码</button>
+                    <div class="result" id="base64DecodeResult">
+                        结果将显示在这里
+                    </div>
+                </div>
+            </div>
+
+            <!-- 计算工具 -->
+            <div class="tool-card" data-category="calculator">
+                <div class="tool-header">
+                    <i class="fas fa-calculator"></i>
+                    <h3>百分比计算</h3>
+                </div>
+                <div class="tool-content">
+                    <div class="input-group">
+                        <label for="percentageValue">数值</label>
+                        <input type="number" id="percentageValue" placeholder="输入数值">
+                    </div>
+                    <div class="input-group">
+                        <label for="percentage">百分比</label>
+                        <input type="number" id="percentage" placeholder="输入百分比">
+                    </div>
+                    <button id="calculatePercentageBtn">计算</button>
+                    <div class="result" id="percentageResult">
+                        结果将显示在这里
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card" data-category="calculator">
+                <div class="tool-header">
+                    <i class="fas fa-divide"></i>
+                    <h3>随机数生成</h3>
+                </div>
+                <div class="tool-content">
+                    <div class="input-group">
+                        <label for="minValue">最小值</label>
+                        <input type="number" id="minValue" value="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="maxValue">最大值</label>
+                        <input type="number" id="maxValue" value="100">
+                    </div>
+                    <button id="generateRandomBtn">生成随机数</button>
+                    <div class="result" id="randomResult">
+                        结果将显示在这里
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card" data-category="calculator">
+                <div class="tool-header">
+                    <i class="fas fa-calendar"></i>
+                    <h3>日期计算</h3>
+                </div>
+                <div class="tool-content">
+                    <div class="input-group">
+                        <label for="startDate">开始日期</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="input-group">
+                        <label for="endDate">结束日期</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <button id="calculateDateBtn">计算天数</button>
+                    <div class="result" id="dateResult">
+                        结果将显示在这里
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>超有用工具箱 &copy; 2026 - 一站式解决您的日常工具需求</p>
+        </div>
+    </div>
+
+    <script>
+        // 主题切换功能
+        document.getElementById('themeSwitch').addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            const icon = this.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // 标签切换功能
+        const tabs = document.querySelectorAll('.tab');
+        const toolCards = document.querySelectorAll('.tool-card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const category = tab.getAttribute('data-category');
+                
+                // 更新活动标签
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // 显示/隐藏工具卡片
+                toolCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 文本统计功能
+        document.getElementById('countText').addEventListener('click', function() {
+            const text = document.getElementById('textInput').value;
+            const charCount = text.length;
+            const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const lineCount = text ? text.split('\n').length : 0;
+            
+            document.getElementById('textStatsResult').innerHTML = `
+                <strong>统计结果：</strong><br>
+                字符数：${charCount}<br>
+                单词数：${wordCount}<br>
+                行数：${lineCount}
+            `;
+        });
+
+        // 文本替换功能
+        document.getElementById('replaceBtn').addEventListener('click', function() {
+            const text = document.getElementById('replaceText').value;
+            const search = document.getElementById('searchFor').value;
+            const replace = document.getElementById('replaceWith').value;
+            
+            if (!search) {
+                document.getElementById('replaceResult').textContent = "错误：请输入要查找的文本";
+                return;
+            }
+            
+            const newText = text.split(search).join(replace);
+            document.getElementById('replaceResult').textContent = newText;
+        });
+
+        // 单位转换功能
+        document.getElementById('convertBtn').addEventListener('click', function() {
+            const value = parseFloat(document.getElementById('converterValue').value);
+            const fromUnit = document.getElementById('fromUnit').value;
+            const toUnit = document.getElementById('toUnit').value;
+            
+            if (isNaN(value)) {
+                document.getElementById('conversionResult').textContent = "错误：请输入有效的数值";
+                return;
+            }
+            
+            // 转换为米的基准单位
+            const toMeters = {
+                cm: 0.01,
+                m: 1,
+                km: 1000,
+                inch: 0.0254,
+                ft: 0.3048
+            };
+            
+            // 从基准单位转换
+            const fromMeters = {
+                cm: 100,
+                m: 1,
+                km: 0.001,
+                inch: 39.3701,
+                ft: 3.28084
+            };
+            
+            const valueInMeters = value * toMeters[fromUnit];
+            const result = valueInMeters * fromMeters[toUnit];
+            
+            document.getElementById('conversionResult').textContent = `${value} ${fromUnit} = ${result.toFixed(6)} ${toUnit}`;
+        });
+
+        // Base64 编码
+        document.getElementById('base64EncodeBtn').addEventListener('click', function() {
+            const text = document.getElementById('base64EncodeInput').value;
+            const encoded = btoa(unescape(encodeURIComponent(text)));
+            document.getElementById('base64EncodeResult').textContent = encoded;
+        });
+
+        // Base64 解码
+        document.getElementById('base64DecodeBtn').addEventListener('click', function() {
+            const text = document.getElementById('base64DecodeInput').value;
+            try {
+                const decoded = decodeURIComponent(escape(atob(text)));
+                document.getElementById('base64DecodeResult').textContent = decoded;
+            } catch (e) {
+                document.getElementById('base64DecodeResult').textContent = "错误：无效的Base64字符串";
+            }
+        });
+
+        // 百分比计算
+        document.getElementById('calculatePercentageBtn').addEventListener('click', function() {
+            const value = parseFloat(document.getElementById('percentageValue').value);
+            const percentage = parseFloat(document.getElementById('percentage').value);
+            
+            if (isNaN(value) || isNaN(percentage)) {
+                document.getElementById('percentageResult').textContent = "错误：请输入有效的数值";
+                return;
+            }
+            
+            const result = (value * percentage) / 100;
+            document.getElementById('percentageResult').textContent = `${percentage}% 的 ${value} = ${result}`;
+        });
+
+        // 随机数生成
+        document.getElementById('generateRandomBtn').addEventListener('click', function() {
+            const min = parseInt(document.getElementById('minValue').value);
+            const max = parseInt(document.getElementById('maxValue').value);
+            
+            if (isNaN(min) || isNaN(max) || min >= max) {
+                document.getElementById('randomResult').textContent = "错误：请输入有效的范围";
+                return;
+            }
+            
+            const random = Math.floor(Math.random() * (max - min + 1)) + min;
+            document.getElementById('randomResult').textContent = `随机数：${random} (范围: ${min} - ${max})`;
+        });
+
+        // 日期计算
+        document.getElementById('calculateDateBtn').addEventListener('click', function() {
+            const start = new Date(document.getElementById('startDate').value);
+            const end = new Date(document.getElementById('endDate').value);
+            
+            if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+                document.getElementById('dateResult').textContent = "错误：请选择有效的日期";
+                return;
+            }
+            
+            if (start > end) {
+                document.getElementById('dateResult').textContent = "错误：开始日期不能晚于结束日期";
+                return;
+            }
+            
+            const diffTime = Math.abs(end - start);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+            
+            document.getElementById('dateResult').textContent = `天数差：${diffDays} 天`;
+        });
+
+        // 设置今天的日期为默认值
+        const today = new Date();
+        const tomorrow = new Date();
+        tomorrow.setDate(today.getDate() + 1);
+        
+        document.getElementById('startDate').valueAsDate = today;
+        document.getElementById('endDate').valueAsDate = tomorrow;
+    </script>
+</body>
+</html>
